@@ -31,6 +31,16 @@ Not affiliated with Telegram or the AyuGram project.
 
 Multi‑account: configure several accounts and switch with `tg_use_account`.
 
+👉 **Full command reference:** every one of the 200 tools is listed, numbered, with its
+description in [**TOOLS.md**](TOOLS.md).
+
+## Documentation
+
+- [INSTALL.md](INSTALL.md) — step‑by‑step install for people.
+- [AGENT-INSTALL.md](AGENT-INSTALL.md) — setup notes for AI agents.
+- [TOOLS.md](TOOLS.md) — all 200 tools, numbered, with descriptions.
+- [docs/tdata-import.md](docs/tdata-import.md) — optional: import an existing `tdata` folder.
+
 ## Requirements
 
 - **Node.js ≥ 22.5** (uses the built‑in `node:sqlite`).
@@ -45,6 +55,8 @@ git clone https://github.com/MRsuperkosmos/telegram-ayugram-mcp
 cd telegram-ayugram-mcp
 npm install
 ```
+
+For a detailed walkthrough see [INSTALL.md](INSTALL.md); AI agents doing the setup should read [AGENT-INSTALL.md](AGENT-INSTALL.md).
 
 ## Configure & log in
 

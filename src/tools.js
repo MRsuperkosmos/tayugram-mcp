@@ -5,7 +5,7 @@
 import { TgClient, rpcMessage } from "./tg.js";
 import { Ayu } from "./ayu.js";
 import { RateLimitedQueue } from "./queue.js";
-import { getCredentials, writeConfig, pacing, DATA_DIR } from "./config.js";
+import { getCredentials, writeConfig, pacing } from "./config.js";
 import { S, obj, CHAT, DEFAULT_OUT } from "./tooldef.js";
 import * as Messages from "./tg-messages.js";
 import * as Chats from "./tg-chats.js";
@@ -36,7 +36,7 @@ export const tools = [
   },
   {
     name: "tg_configure",
-    description: "Store Telegram API credentials (api_id + api_hash from https://my.telegram.org → API development tools) and optionally the AyuGram folder. Saved to " + DATA_DIR + "/config.json.",
+    description: "Store Telegram API credentials (api_id + api_hash from https://my.telegram.org → API development tools) and optionally the AyuGram folder. Saved to ~/.telegram-mcp/config.json (override the folder with TG_DATA_DIR).",
     inputSchema: obj({ apiId: S("number"), apiHash: S("string"), ayugramDir: S("string", { description: "folder containing AyuGram.exe and tdata/" }) }),
     run: (a) => {
       const patch = {};
@@ -120,7 +120,7 @@ export const tools = [
   {
     name: "tg_download_media",
     description: "Download the media (photo/video/document/voice/sticker) of a message to a folder. Returns the saved path.",
-    inputSchema: obj({ chat: CHAT, messageId: S("number"), outDir: S("string", { description: "default " + DEFAULT_OUT }), fileName: S("string") }, ["chat", "messageId"]),
+    inputSchema: obj({ chat: CHAT, messageId: S("number"), outDir: S("string", { description: "default ~/Downloads/telegram-mcp" }), fileName: S("string") }, ["chat", "messageId"]),
     run: (a) => tg.downloadMedia(a.chat, a.messageId, { outDir: a.outDir || DEFAULT_OUT, fileName: a.fileName || null }),
   },
   { name: "tg_download_profile_photo", description: "Save a user's/chat's profile photo to a folder.", inputSchema: obj({ chat: CHAT, outDir: S("string") }, ["chat"]), run: (a) => tg.downloadProfilePhoto(a.chat, { outDir: a.outDir || DEFAULT_OUT }) },
