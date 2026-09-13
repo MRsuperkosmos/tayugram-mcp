@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# secrets & per-user state (NEVER commit — full account access)
+.telegram-mcp/
+session*.txt
+*.session
+*.session-journal
+.token
+config.json
+tools/devices.json
+
+# internal notes / working docs
+REPORT.md
+
+# telethon intermediate session dumps
+telethon-*.txt
+
+# logs & scratch
+*.log
+.data/
+scratch/
+tmp/
+
+# OS
+Thumbs.db
+.DS_Store

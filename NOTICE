@@ -1,0 +1,23 @@
+telegram-ayugram-mcp
+Copyright 2026 MRsuperkosmos
+
+This product includes software developed by MRsuperkosmos.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project builds on the following third-party open-source software,
+each under its own license:
+
+  - GramJS (telegram)            — MIT License
+  - @modelcontextprotocol/sdk    — MIT License
+  - big-integer                  — The Unlicense
+
+The optional tdata import/export helpers (tools/) additionally rely on,
+when used, these Python packages installed by the user:
+
+  - opentele                     — MIT License
+  - Telethon                     — MIT License
+
+Telegram and AyuGram are trademarks of their respective owners. This
+project is not affiliated with, endorsed by, or sponsored by Telegram
+Messenger or the AyuGram project. See DISCLAIMER in README.md before use.

@@ -1,0 +1,45 @@
+{
+  "name": "telegram-ayugram-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for your own Telegram account (MTProto via GramJS) with AyuGram Desktop extras (deleted/edited-message archive, deep links) and Windows power/anti-throttle tools. 200 tools, multi-account, rate-limited writes.",
+  "type": "module",
+  "bin": {
+    "telegram-ayugram-mcp": "src/server.js"
+  },
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "login": "node src/login.js",
+    "test": "node src/selftest.js",
+    "selftest": "node src/selftest.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "telegram",
+    "ayugram",
+    "gramjs",
+    "mtproto",
+    "userbot",
+    "claude",
+    "llm-tools"
+  ],
+  "author": "MRsuperkosmos",
+  "license": "Apache-2.0",
+  "createdAt": "2026-09-13",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MRsuperkosmos/telegram-ayugram-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MRsuperkosmos/telegram-ayugram-mcp/issues"
+  },
+  "homepage": "https://github.com/MRsuperkosmos/telegram-ayugram-mcp#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "telegram": "^2.26.22"
+  }
+}
