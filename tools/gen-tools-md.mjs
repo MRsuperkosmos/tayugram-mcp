@@ -43,7 +43,7 @@ const mut = ALL.filter((t) => t.mutating).length;
 let n = 0;
 let out = `# Tool reference
 
-All **${ALL.length} tools** exposed by \`telegram-ayugram-mcp\` (${ALL.length - mut} read, ${mut} write). Write tools are marked **✎** and are paced through the rate‑limited queue; everything else is read‑only. Generated from the source registry.
+All **${ALL.length} tools** exposed by \`tayugram-mcp\` (${ALL.length - mut} read, ${mut} write). Write tools are marked **✎** and are paced through the rate‑limited queue; everything else is read‑only. Generated from the source registry.
 
 Argument conventions: \`chat\` accepts \`@username\`, a numeric id (users positive, channels \`-100…\`), \`+phone\`, a \`t.me/…\` link, \`me\` (Saved Messages), or part of a dialog title. See the [README](README.md) for setup.
 

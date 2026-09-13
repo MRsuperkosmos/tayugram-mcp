@@ -18,7 +18,7 @@ if (!configured) {
   apiHash = await ask("api_hash: ");
   writeConfig({ apiId, apiHash });
 }
-const client = new TelegramClient(new StringSession(readSession()), apiId, apiHash, { connectionRetries: 5, deviceModel: "telegram-ayugram-mcp", appVersion: "0.1.0" });
+const client = new TelegramClient(new StringSession(readSession()), apiId, apiHash, { connectionRetries: 5, deviceModel: "tayugram-mcp", appVersion: "0.1.0" });
 client.setLogLevel("error");
 await client.start({
   phoneNumber: () => ask("Phone (+123…): "),

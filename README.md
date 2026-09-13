@@ -1,4 +1,4 @@
-# telegram-ayugram-mcp
+# tayugram-mcp
 
 > **Version 1.0.0** · created 13 September 2026 · Apache-2.0 · © 2026 MRsuperkosmos
 
@@ -51,8 +51,8 @@ description in [**TOOLS.md**](TOOLS.md).
 ## Install
 
 ```bash
-git clone https://github.com/MRsuperkosmos/telegram-ayugram-mcp
-cd telegram-ayugram-mcp
+git clone https://github.com/MRsuperkosmos/tayugram-mcp
+cd tayugram-mcp
 npm install
 ```
 
@@ -77,7 +77,7 @@ Environment overrides: `TG_API_ID`, `TG_API_HASH`, `TG_DATA_DIR`, `TG_ACCOUNT`, 
 ## Register with Claude Code
 
 ```bash
-claude mcp add --scope user telegram -- node /absolute/path/to/telegram-ayugram-mcp/src/server.js
+claude mcp add --scope user telegram -- node /absolute/path/to/tayugram-mcp/src/server.js
 ```
 
 Any MCP client works — point it at `node src/server.js` (stdio transport).

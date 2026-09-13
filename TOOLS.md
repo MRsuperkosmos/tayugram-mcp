@@ -1,6 +1,6 @@
 # Tool reference
 
-All **200 tools** exposed by `telegram-ayugram-mcp` (146 read, 54 write). Write tools are marked **✎** and are paced through the rate‑limited queue; everything else is read‑only. Generated from the source registry.
+All **200 tools** exposed by `tayugram-mcp` (146 read, 54 write). Write tools are marked **✎** and are paced through the rate‑limited queue; everything else is read‑only. Generated from the source registry.
 
 Argument conventions: `chat` accepts `@username`, a numeric id (users positive, channels `-100…`), `+phone`, a `t.me/…` link, `me` (Saved Messages), or part of a dialog title. See the [README](README.md) for setup.
 

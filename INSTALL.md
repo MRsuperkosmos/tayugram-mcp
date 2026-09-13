@@ -15,8 +15,8 @@ If it prints less than `v22.5`, install the latest LTS from <https://nodejs.org>
 ## 2. Get the code and install dependencies
 
 ```
-git clone https://github.com/MRsuperkosmos/telegram-ayugram-mcp
-cd telegram-ayugram-mcp
+git clone https://github.com/MRsuperkosmos/tayugram-mcp
+cd tayugram-mcp
 npm install
 ```
 
@@ -45,7 +45,7 @@ Your login is saved to `~/.telegram-mcp/` (`config.json` + `session-<id>.txt`). 
 ## 5. Connect it to Claude Code (or another MCP client)
 
 ```
-claude mcp add --scope user telegram -- node C:\full\path\to\telegram-ayugram-mcp\src\server.js
+claude mcp add --scope user telegram -- node C:\full\path\to\tayugram-mcp\src\server.js
 ```
 
 Use the absolute path to `src/server.js`. Any MCP client works — just run `node src/server.js` (it speaks MCP over stdio).

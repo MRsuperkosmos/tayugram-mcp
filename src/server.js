@@ -16,7 +16,7 @@ console.log = (...a) => console.error(...a);
 process.removeAllListeners("warning");
 process.on("warning", (w) => { if (!/sqlite/i.test(String(w.message))) console.error(w); });
 
-const server = new Server({ name: "telegram-ayugram-mcp", version: PKG.version }, { capabilities: { tools: {} } });
+const server = new Server({ name: "tayugram-mcp", version: PKG.version }, { capabilities: { tools: {} } });
 
 server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: toolList() }));
 

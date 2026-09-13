@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving telegram-ayugram-mcp.
+Thanks for your interest in improving tayugram-mcp.
 
 ## Ground rules
 
