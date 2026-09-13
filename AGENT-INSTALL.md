@@ -4,7 +4,7 @@ Instructions for an AI agent (Claude Code or similar) installing and operating t
 server on the user's machine. Be precise; do not fabricate credentials or codes.
 
 ## Preconditions (check first)
-- `node --version` ≥ **22.5** (the server uses the built‑in `node:sqlite`). If lower, stop and tell the user to upgrade Node.
+- `node --version` ≥ **18** for the `tg_*` tools. The `ayu_*` archive tools additionally need **Node 24+** (or 22.5+ with `--experimental-sqlite`) for `node:sqlite`; if it's missing the server still starts and `tg_*` works, only the AyuGram DB tools error.
 - `npm` available. Windows is required for the `ayu_*` / `system_*` tools; the `tg_*` layer is cross‑platform.
 
 ## Install

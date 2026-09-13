@@ -34,3 +34,13 @@ Initial public release.
 - `tg_raw` restricted to read‑only query methods.
 - Human‑like rate‑limited write queue with `FLOOD_WAIT` backoff.
 - Session/config kept outside the repo and in `.gitignore`.
+
+### Hardening & packaging
+- `node:sqlite` is now loaded lazily/guarded: the server and all cross‑platform
+  `tg_*` tools start even on Node < 24 / where SQLite is unavailable; only the
+  AyuGram archive tools require it and return a clear error otherwise.
+- Lowered the engine floor to Node ≥ 18 for the Telegram layer (AyuGram archive
+  still wants Node 24+).
+- Tool descriptions no longer embed an absolute home path (use `~/…`).
+- Added GitHub Actions CI (offline self‑test on Node 20/22/24), an npm `files`
+  allow‑list, an `npm run docs` generator for `TOOLS.md`, and `.editorconfig`.

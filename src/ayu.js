@@ -10,8 +10,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { execFile } from "node:child_process";
-import { DatabaseSync } from "node:sqlite";
 import { findAyuGramDir, DATA_DIR, ensureDataDir } from "./config.js";
+
+// node:sqlite is only used by the AyuGram archive tools and is available on
+// Node 24+ (or Node 22.5+ with --experimental-sqlite). Load it lazily/guarded so
+// the server and all cross-platform tg_* tools still start where it is missing.
+let DatabaseSync = null;
+try {
+  ({ DatabaseSync } = await import("node:sqlite"));
+} catch {
+  /* node:sqlite unavailable — only ayu_* DB tools are affected */
+}
 
 const iso = (unix) => (unix ? new Date(unix * 1000).toISOString() : null);
 
@@ -99,6 +108,7 @@ export class Ayu {
   // ----- database -----
 
   db() {
+    if (!DatabaseSync) throw new Error("AyuGram archive tools need Node's built-in SQLite. Run on Node 24+ (or Node 22.5+ with --experimental-sqlite). Current: " + process.version + ".");
     const src = path.join(this.requireDir(), "tdata", "ayudata.db");
     if (!fs.existsSync(src)) throw new Error("ayudata.db not found at " + src);
     const mtime = fs.statSync(src).mtimeMs;

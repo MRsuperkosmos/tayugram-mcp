@@ -1,5 +1,8 @@
 # tayugram-mcp
 
+[![CI](https://github.com/MRsuperkosmos/tayugram-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/MRsuperkosmos/tayugram-mcp/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 > **Version 1.0.0** · created 13 September 2026 · Apache-2.0 · © 2026 MRsuperkosmos
 
 An [MCP](https://modelcontextprotocol.io) server that gives an AI agent (Claude Code, or any MCP client) programmatic access to **your own Telegram account** over MTProto ([GramJS](https://gram.js.org)), plus **AyuGram Desktop** extras and Windows power/anti‑throttle utilities.
@@ -43,9 +46,9 @@ description in [**TOOLS.md**](TOOLS.md).
 
 ## Requirements
 
-- **Node.js ≥ 22.5** (uses the built‑in `node:sqlite`).
+- **Node.js ≥ 18** for the Telegram (`tg_*`) tools — cross‑platform.
+- The AyuGram archive tools (`ayu_*`) additionally need **Node 24+** (or Node 22.5+ with `--experimental-sqlite`) for the built‑in `node:sqlite`, plus **Windows**. If SQLite is unavailable the server still starts and all `tg_*` tools work; only the AyuGram DB tools return a clear error.
 - A Telegram **`api_id` / `api_hash`** from <https://my.telegram.org> → *API development tools*.
-- Windows for the AyuGram/power tools (the `tg_*` Telegram layer is cross‑platform).
 - *(Optional, advanced)* Python 3.12 with `opentele` + `Telethon` for importing existing Telegram Desktop / AyuGram `tdata` folders — see [`docs/tdata-import.md`](docs/tdata-import.md).
 
 ## Install

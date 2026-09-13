@@ -10,7 +10,7 @@ Check what you have:
 node --version
 ```
 
-If it prints less than `v22.5`, install the latest LTS from <https://nodejs.org>. (The server uses Node's built‑in SQLite, which needs 22.5+.)
+Node **18 or newer** is enough for the Telegram tools. For the AyuGram archive tools you want **Node 24+** (they use Node's built‑in SQLite). If you're below that, install the latest LTS from <https://nodejs.org>.
 
 ## 2. Get the code and install dependencies
 
