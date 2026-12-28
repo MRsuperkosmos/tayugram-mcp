@@ -11,6 +11,8 @@ each under its own license:
   - GramJS (telegram)            — MIT License
   - @modelcontextprotocol/sdk    — MIT License
   - big-integer                  — The Unlicense
+  - teleproto (src/schema/*.tl)  — MIT License, Copyright (c) 2019 GramJS,
+                                   Copyright (c) 2025-present sanyok12345
 
 The optional tdata import/export helpers (tools/) additionally rely on,
 when used, these Python packages installed by the user:

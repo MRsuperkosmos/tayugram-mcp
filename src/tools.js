@@ -18,8 +18,9 @@ import * as Extra from "./tg-extra.js";
 import * as More from "./tg-more.js";
 import * as AyuExtra from "./ayu-extra.js";
 import * as Power from "./ayu-power.js";
+import * as Rich from "./tg-rich.js";
 
-const MIXINS = [Messages, Chats, Contacts, Account, Discovery, Folders, Stats, Extra, More, AyuExtra, Power];
+const MIXINS = [Messages, Chats, Contacts, Account, Discovery, Folders, Stats, Extra, More, AyuExtra, Power, Rich];
 for (const m of MIXINS) Object.assign(TgClient.prototype, m.methods);
 
 export const tg = new TgClient();

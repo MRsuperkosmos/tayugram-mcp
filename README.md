@@ -7,7 +7,7 @@
 
 An [MCP](https://modelcontextprotocol.io) server that gives an AI agent (Claude Code, or any MCP client) programmatic access to **your own Telegram account** over MTProto ([GramJS](https://gram.js.org)), plus **AyuGram Desktop** extras and Windows power/anti‑throttle utilities.
 
-**200 tools** (146 read / 54 write). Writes are serialized through a human‑like, rate‑limited queue. No bot token and no third‑party service — it talks to Telegram directly with your own API credentials and a session that stays on your machine.
+**202 tools** (147 read / 55 write). Writes are serialized through a human‑like, rate‑limited queue. No bot token and no third‑party service — it talks to Telegram directly with your own API credentials and a session that stays on your machine.
 
 ---
 
@@ -28,20 +28,20 @@ Not affiliated with Telegram or the AyuGram project.
 
 | Layer | What it does |
 |---|---|
-| **`tg_*`** (Telegram, MTProto) | Dialogs, unread, global & in‑chat search, full history export, media download, send/edit/delete/forward/react/pin, polls, stickers/GIFs/dice/location/contacts/albums/video‑notes/view‑once, scheduled messages, reactions & readers lists, translation, comment threads, drafts, folders, contacts & privacy, account/sessions/profile, channel statistics, bots & inline bots, stories, and a **read‑only** raw MTProto escape hatch. |
+| **`tg_*`** (Telegram, MTProto) | Dialogs, unread, global & in‑chat search, full history export, media download, send/edit/delete/forward/react/pin, polls, stickers/GIFs/dice/location/contacts/albums/video‑notes/view‑once, **rich messages** (articles with pictures inside the text), scheduled messages, reactions & readers lists, translation, comment threads, drafts, folders, contacts & privacy, account/sessions/profile, channel statistics, bots & inline bots, stories, and a **read‑only** raw MTProto escape hatch. |
 | **`ayu_*`** (AyuGram Desktop) | Read AyuGram's local `ayudata.db`: **deleted** and **edited** message archive, per‑message edit history, search/timeline/export, top dialogs & deleters, ghost‑mode/archiving settings; launch AyuGram and open chats via `tg://` deep links. |
 | **`ayu_*` / `system_*`** (Windows power) | Stop the PC sleeping and keep AyuGram responsive while minimized (disables EcoQoS/efficiency‑mode throttling). |
 
 Multi‑account: configure several accounts and switch with `tg_use_account`.
 
-👉 **Full command reference:** every one of the 200 tools is listed, numbered, with its
+👉 **Full command reference:** every one of the 202 tools is listed, numbered, with its
 description in [**TOOLS.md**](TOOLS.md).
 
 ## Documentation
 
 - [INSTALL.md](INSTALL.md) — step‑by‑step install for people.
 - [AGENT-INSTALL.md](AGENT-INSTALL.md) — setup notes for AI agents.
-- [TOOLS.md](TOOLS.md) — all 200 tools, numbered, with descriptions.
+- [TOOLS.md](TOOLS.md) — all 202 tools, numbered, with descriptions.
 - [docs/tdata-import.md](docs/tdata-import.md) — optional: import an existing `tdata` folder.
 
 ## Requirements
@@ -107,7 +107,7 @@ Windows throttles minimized apps (EcoQoS), which can freeze AyuGram's update loo
 ## Development & testing
 
 ```bash
-npm test          # offline self‑test: queue, tool registry (200), AyuGram DB, MCP boot
+npm test          # offline self‑test: queue, tool registry (202), AyuGram DB, MCP boot
 node src/cli.js tg_status       # call any tool from the shell (args as JSON or @file.json)
 node src/cli.js tg_list_accounts
 ```
