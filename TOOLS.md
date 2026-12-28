@@ -1,6 +1,6 @@
 # Tool reference
 
-All **200 tools** exposed by `tayugram-mcp` (146 read, 54 write). Write tools are marked **✎** and are paced through the rate‑limited queue; everything else is read‑only. Generated from the source registry.
+All **202 tools** exposed by `tayugram-mcp` (147 read, 55 write). Write tools are marked **✎** and are paced through the rate‑limited queue; everything else is read‑only. Generated from the source registry.
 
 Argument conventions: `chat` accepts `@username`, a numeric id (users positive, channels `-100…`), `+phone`, a `t.me/…` link, `me` (Saved Messages), or part of a dialog title. See the [README](README.md) for setup.
 
@@ -241,5 +241,10 @@ Argument conventions: `chat` accepts `@username`, a numeric id (users positive, 
 199. **`system_allow_sleep`** — Re-allow normal system sleep.
 200. **`system_power_status`** — Whether sleep is blocked, AyuGram's pids, and the anti-throttle supervisor state.
 
+## Rich messages
+
+201. **`tg_read_rich`** — Read a rich message (article with headings, lists and pictures inside the text) that tg_read_messages shows as MessageMediaUnsupported.  _(required: `chat`, `messageId`)_
+202. **`tg_send_rich`** ✎ — Send a rich message (article). blocks: [{type:'h1'..'h6'|'p'|'quote'|'footer', text}, {type:'list', items:[text]}, {type:'photo', filePath, caption}, {type:'slideshow', filePaths, caption}, {type:'details', text, open, blocks}, {type:'divider'}]. Text supports **bold**, __italic__, `code`, [label](url).  _(required: `chat`, `blocks`)_
+
 ---
-_Total: 200 tools (146 read, 54 write). Regenerate with `node tools/gen-tools-md.mjs`._
+_Total: 202 tools (147 read, 55 write). Regenerate with `node tools/gen-tools-md.mjs`._

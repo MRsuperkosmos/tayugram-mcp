@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- `tg_send_rich` and `tg_read_rich`: rich messages, i.e. articles with headings,
+  lists, quotes and pictures between paragraphs. `tg_read_messages` shows them as
+  `MessageMediaUnsupported`, because GramJS 2.26 stops at layer 198.
+- `src/tl-modern.js`: a small schema‑driven TL codec that sends single requests with
+  layer 237 over the existing GramJS connection. No new dependencies.
+
 ## [1.0.0] — 2026-09-13
 
 Initial public release.

@@ -12,6 +12,7 @@ import * as Extra from "../src/tg-extra.js";
 import * as More from "../src/tg-more.js";
 import * as AyuExtra from "../src/ayu-extra.js";
 import * as Power from "../src/ayu-power.js";
+import * as Rich from "../src/tg-rich.js";
 import fs from "node:fs";
 
 const groups = [
@@ -26,6 +27,7 @@ const groups = [
   ["Power-user reads", More],
   ["AyuGram archive (extended)", AyuExtra],
   ["AyuGram anti-throttle & system power", Power],
+  ["Rich messages", Rich],
 ];
 const nameToGroup = new Map();
 for (const [label, mod] of groups) for (const t of mod.tools(tg, ayu)) nameToGroup.set(t.name, label);

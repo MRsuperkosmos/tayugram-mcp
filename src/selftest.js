@@ -1,11 +1,14 @@
 // Offline self-test: queue pacing, tool registry sanity, AyuGram DB access,
-// and MCP server boot over stdio. Does NOT contact Telegram.
+// MCP server boot over stdio, and the rich message codec. Does NOT contact Telegram.
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { RateLimitedQueue } from "./queue.js";
 import { tools } from "./tools.js";
 import { Ayu } from "./ayu.js";
+import { Reader, Writer, modernRequest } from "./tl-modern.js";
+import { richText } from "./tg-rich.js";
+import { isDeepStrictEqual } from "node:util";
 
 process.removeAllListeners("warning");
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -78,9 +81,32 @@ function testServerBoot() {
   });
 }
 
+function testRich() {
+  console.log("[5] Rich message codec");
+  const empty = { _: "textEmpty" };
+  const rich = {
+    _: "inputRichMessage",
+    blocks: [
+      { _: "pageBlockHeading1", text: richText("Title") },
+      { _: "pageBlockParagraph", text: richText("long ".repeat(80) + "**bold** and [link](https://example.com)") },
+      { _: "pageBlockPhoto", photo_id: -5n, caption: { _: "pageCaption", text: empty, credit: empty } },
+    ],
+    photos: [{ _: "inputPhoto", id: -5n, access_hash: 9n, file_reference: Buffer.from([1, 2, 3]) }],
+  };
+  const w = new Writer();
+  w.value("InputRichMessage", rich);
+  const reader = new Reader(w.done());
+  isDeepStrictEqual(reader.object(), rich) && reader.at === reader.b.length ? ok("round trip keeps blocks and photos") : bad("round trip changed the message");
+  const kinds = richText("a **b** __c__ `d`").texts.map((t) => t._).join(",");
+  kinds === "textPlain,textBold,textPlain,textItalic,textPlain,textFixed" ? ok("inline markup parsed") : bad("markup " + kinds);
+  const request = modernRequest({ _: "messages.sendMessage", peer: { _: "inputPeerSelf" }, message: "", random_id: 1n, rich_message: rich }, { apiId: 1 });
+  request.getBytes().readUInt32LE(0) === 0xda9b0d0d ? ok("request is wrapped in invokeWithLayer") : bad("request is not wrapped");
+}
+
 await testQueue();
 testRegistry();
 await testAyu();
 await testServerBoot();
+testRich();
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
